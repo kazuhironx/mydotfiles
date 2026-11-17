@@ -15,6 +15,10 @@
 - 不要な要約は省く
 - 技術文書・設計説明・セッション要約は、explain-before-shorten で論理と前提を整えてから yomiyasu で文体を直す(この順)。単純な質問・コードには使わない
 - yomiyasu は explain-before-shorten が残した条件・用語・数値を削らない
+- 説明資料(Artifact・HTML)は explainer で作り、explain-before-shorten → yomiyasu を通してから検証をやり直して出す
+  - 最初の画面は「答えの図 + 1 文」。読み手が判定したいことの答えがスクロールせずに見える
+  - 見出しは話題でなく要点を言い切る
+  - 図で言えることは本文に書かない。図とアニメーションは、判定に効くものだけにする
 
 ## Code conventions
 
