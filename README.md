@@ -18,7 +18,7 @@
 | `agents/skills/` | 全エージェントが共通で使うAgent Skills（ツールに依存しない手法） |
 | `scripts/setup-agmsg.sh` | agmsgのインストールと更新 |
 | `claude/CLAUDE.md` | Claude Code用（`agents/AGENTS.md`へのsymlink） |
-| `claude/skills/` | Claude Code専用のAgent Skills（crit、impeccable、progress-dashboardなど） |
+| `claude/skills/` | Claude Code専用のAgent Skills（crit、impeccable、progress-dashboard、never-againなど） |
 | `claude/settings.json` | Claude Codeのユーザー設定（`~/.claude/settings.json`） |
 | `claude/statusline.sh` | Claude Codeのstatuslineスクリプト |
 | `codex/AGENTS.md` | Codex用（`agents/AGENTS.md`へのsymlink） |
@@ -123,6 +123,17 @@ Claude Codeでは同じ検査を`PreToolUse`のhookにも登録していて、`g
 検出器は`~/.claude/skills/impeccable/scripts/impeccable detect --json <file>`で必要なときに実行してください。
 エンジンのバイナリは初回実行時に`~/.impeccable/bin/`へダウンロードされ、`scripts/engine-checksums.txt`のハッシュで検証されます。
 `/impeccable init`はリポジトリ直下に`PRODUCT.md`を作るので、対象のプロジェクトで実行してください。
+
+#### never-again（不具合をレビューの観点と検査器に反映する）
+
+見つけた不具合1件ごとに、次は機械（hook、pre-commit、lint、実機の確認）が止めるか、reviewerが拾うかを決めて足す自作のskillです（`claude/skills/never-again/`）。
+[Anthropicのコードレビューの記事](https://claude.dev/blog/solving-code-review-at-anthropic/)を参考に、プロジェクトのREVIEW.mdと組み合わせて使います。
+REVIEW.mdに観点を足したときは、不具合を入れる向きの差分を、答えを伏せてreviewerに渡し、拾えるかを確かめます。
+
+skillは手順だけを持ち、置き場はプロジェクトの`REVIEW.md`の「## 検査器」の表から読みます。
+表の列は、何で分かるか、置き場、試験、コミットの種類です。
+REVIEW.mdが無いプロジェクトでは作るかを聞き、SKILL.mdの末尾にある骨組みから始めます。
+Claude Codeの`reviewer`役のagentを前提にしているので、Claude Code専用に置いています。
 
 #### progress-dashboard（開発状況の記録とダッシュボード）
 
