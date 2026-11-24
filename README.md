@@ -12,7 +12,7 @@
 | `emacs/init.el` | Emacsの設定 |
 | `starship/starship.toml` | Starshipのプロンプト設定 |
 | `hunk/config.toml` | hunkの設定（gitのdiffとpagerの表示） |
-| `git/.gitconfig` | Gitの共有設定（hunk pager、lfs、mergeなど） |
+| `git/.gitconfig` | Gitの共有設定（hunk pager、logだけless、lfs、mergeなど） |
 | `git/.gitconfig.local.example` | ユーザー固有設定（userやcredential）のテンプレート |
 | `agents/AGENTS.md` | AIエージェント共通のグローバル指示（唯一のソース） |
 | `agents/skills/` | 全エージェントが共通で使うAgent Skills（ツールに依存しない手法） |
@@ -421,7 +421,8 @@ sudo make install
 
 ### 7. hunk のインストール
 
-`~/.gitconfig`で`core.pager = hunk pager`を指定しているので、[hunk](https://www.hunk.dev/)が無いと`git diff`、`git log`、`git show`が動きません。
+`~/.gitconfig`で`core.pager = hunk pager`を指定しているので、[hunk](https://www.hunk.dev/)が無いと`git diff`と`git show`が動きません。
+`git log`だけは`pager.log = less`でlessに表示させています。hunkは最初の画面を出す前に入力をすべて読むので、コミットの多いレポでは`git log`の表示に数十秒かかるためです（8250コミットのレポで、hunkは57秒、lessは0秒）。
 hunkにはNode.js 18以上が必要です。
 設定はbootstrapが`hunk/config.toml`を`~/.config/hunk/config.toml`にsymlinkして共有します。
 

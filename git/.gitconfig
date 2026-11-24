@@ -13,6 +13,10 @@
 	default = "copilot --allow-all-tools --deny-tool=\"shell(git push)\" --deny-tool=\"shell(git push:*)\" --deny-tool=\"shell(rm)\""
 [core]
 	pager = hunk pager
+# hunk pager reads all of its input before the first screen: git log on an
+# 8k-commit repository took 57 s to show anything, less 0 s. Keep log on less.
+[pager]
+	log = less
 [merge]
 	conflictstyle = zdiff3
 [include]
