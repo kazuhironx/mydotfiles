@@ -7,6 +7,27 @@
     "pr": ""
   },
   "model": "opus[1m]",
+  "permissions": {
+    "allow": [
+      "Bash(git push)",
+      "Bash(git push -q)",
+      "Bash(git push -u origin *)",
+      "Bash(git push -q -u origin *)",
+      "Bash(git push --force-with-lease origin *)",
+      "Bash(git push -q --force-with-lease origin *)"
+    ],
+    "deny": [
+      "Bash(git push * origin main)",
+      "Bash(git push * origin main:*)",
+      "Bash(git push * origin HEAD:main)",
+      "Bash(git push * origin master)",
+      "Bash(git push * origin master:*)",
+      "Bash(git push * origin HEAD:master)",
+      "Bash(git push * origin develop)",
+      "Bash(git push * origin develop:*)",
+      "Bash(git push * origin HEAD:develop)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
