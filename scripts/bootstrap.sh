@@ -40,6 +40,7 @@ link "$DOTFILES_DIR/copilot/copilot-instructions.md"        "$HOME/.copilot/copi
 # Claude Code user settings
 link "$DOTFILES_DIR/claude/settings.json"                   "$HOME/.claude/settings.json"
 link "$DOTFILES_DIR/claude/statusline.sh"                   "$HOME/.claude/statusline.sh"
+link "$DOTFILES_DIR/claude/japanese-reply.py"              "$HOME/.claude/japanese-reply.py"
 
 # Per-skill symlinks (shared + tool-specific) into each tool's skills/
 "$DOTFILES_DIR/scripts/setup-skills.sh"

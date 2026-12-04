@@ -21,6 +21,7 @@
 | `claude/skills/` | Claude Code専用のAgent Skills（crit、impeccable、progress-dashboard、never-againなど） |
 | `claude/settings.json` | Claude Codeのユーザー設定（`~/.claude/settings.json`） |
 | `claude/statusline.sh` | Claude Codeのstatuslineスクリプト |
+| `claude/japanese-reply.py` | Claude Codeのhook。英語の返答をStopで止めて日本語で書き直させる（`JAPANESE_REPLY_DISABLE=1`で無効） |
 | `codex/AGENTS.md` | Codex用（`agents/AGENTS.md`へのsymlink） |
 | `codex/skills/` | Codex専用のAgent Skills |
 | `copilot/copilot-instructions.md` | GitHub Copilot CLI用（`agents/AGENTS.md`へのsymlink） |
@@ -246,7 +247,7 @@ scripts/bootstrap.sh
 
 - zsh、Herdr、Ghostty、emacs、starship、hunk、gitの設定ファイルへのsymlinkを`~`側に張る
 - `AGENTS.md`へのsymlinkを張る（`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.copilot/copilot-instructions.md`）
-- Claude Codeの`~/.claude/settings.json`と`~/.claude/statusline.sh`へのsymlinkを張る
+- Claude Codeの`~/.claude/settings.json`、`~/.claude/statusline.sh`、`~/.claude/japanese-reply.py`へのsymlinkを張る
 - `~/.gitconfig.local`が無ければexampleからコピーする（既にあれば変更しない）
 - `scripts/setup-skills.sh`を呼び、Agent Skillsのsymlinkをskill単位で張る
 

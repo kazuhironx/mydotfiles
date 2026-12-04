@@ -69,6 +69,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/japanese-reply.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\" stop",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionEnd": [
@@ -88,6 +97,15 @@
           {
             "type": "command",
             "command": "f=\"$HOME/.claude/skills/progress-dashboard/scripts/progress.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\" hook agent",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$HOME/.claude/japanese-reply.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\" remind",
             "timeout": 5
           }
         ]
