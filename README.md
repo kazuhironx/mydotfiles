@@ -107,6 +107,11 @@ yomiyasuと併用するときは、explain-before-shortenで論理と前提を�
 yomiyasuは、explain-before-shortenが残した条件、用語、数値を削りません。
 この順序は`agents/AGENTS.md`に2行で書いています。
 
+#### brief（次のセッションへの開始プロンプト）
+
+`/brief <Issue番号>`で、別のセッションに渡すプロンプトを書かせます。目標、完了条件、許可、停止条件の形に揃えます。
+書くだけで、作業には着手しません。利用者が直すのは、完了条件と許可の2か所です。
+
 #### pr-description（PRの本文と図）
 
 PRを作る、または本文を更新するときに、指示がなくても使う自作のskillです。共通の`agents/skills/`に置いています。
