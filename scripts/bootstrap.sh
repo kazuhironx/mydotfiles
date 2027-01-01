@@ -24,6 +24,7 @@ link() {
 
 # Shells and tools
 link "$DOTFILES_DIR/zsh/.zshrc"               "$HOME/.zshrc"
+link "$DOTFILES_DIR/shell/env.sh"             "$HOME/.config/shell/env.sh"
 link "$DOTFILES_DIR/herdr/config.toml"         "$HOME/.config/herdr/config.toml"
 link "$DOTFILES_DIR/ghostty/config"            "$HOME/.config/ghostty/config"
 link "$DOTFILES_DIR/emacs/init.el"            "$HOME/.emacs.d/init.el"

@@ -1,5 +1,6 @@
 {
   "env": {
+    "CLAUDE_CODE_SHELL": "bash",
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5"
   },
   "attribution": {
@@ -30,6 +31,15 @@
   },
   "hooks": {
     "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$CLAUDE_ENV_FILE\" ] || exit 0; printf '%s\\n' 'case \":$PATH:\" in *\":$HOME/.local/bin:\"*) ;; *) . \"$HOME/.bashrc\" ;; esac' >> \"$CLAUDE_ENV_FILE\"",
+            "timeout": 5
+          }
+        ]
+      },
       {
         "hooks": [
           {

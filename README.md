@@ -7,6 +7,7 @@
 | ディレクトリ | 内容 |
 |---|---|
 | `zsh/.zshrc` | Zshの設定 |
+| `shell/env.sh` | zshとbashで共有する環境変数（PATH、LANG、EDITORなど） |
 | `herdr/config.toml` | Herdrの設定（`C-t` prefixのキーバインド） |
 | `ghostty/config` | Ghosttyの設定（フォント、透過、Ctrl+MをCRに戻すkeybind） |
 | `emacs/init.el` | Emacsの設定 |
@@ -250,7 +251,7 @@ scripts/bootstrap.sh
 
 このスクリプトは次の作業をします。
 
-- zsh、Herdr、Ghostty、emacs、starship、hunk、gitの設定ファイルへのsymlinkを`~`側に張る
+- zsh、Herdr、Ghostty、emacs、starship、hunk、gitの設定ファイルと`shell/env.sh`（`~/.config/shell/env.sh`）へのsymlinkを`~`側に張る
 - `AGENTS.md`へのsymlinkを張る（`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.copilot/copilot-instructions.md`）
 - Claude Codeの`~/.claude/settings.json`、`~/.claude/statusline.sh`、`~/.claude/japanese-reply.py`へのsymlinkを張る
 - `~/.gitconfig.local`が無ければexampleからコピーする（既にあれば変更しない）
@@ -261,6 +262,18 @@ scripts/bootstrap.sh
 ユーザー固有のgit設定（`user.name`、`user.email`、`credential.helper`など）は`~/.gitconfig.local`に書いてください。
 
 > **Note:** 共有の`~/.gitconfig`は末尾で`[include] path = ~/.gitconfig.local`を読み込みます。マシン固有の設定は`~/.gitconfig.local`に書き、mydotfilesでは管理しません。このファイルが無くても、gitはエラーを出さずに無視します。
+
+#### 環境変数の共有（zshとbash）
+
+Claude CodeのBashツールは、`claude/settings.json`の`CLAUDE_CODE_SHELL`でbashを使います。ログインシェルはzshのままです。
+シェルを通さずに`claude`を起動すると、BashツールのPATHは起動元の値に戻されます。そのときだけ`SessionStart`のhookが`~/.bashrc`を読ませて補います。
+`~/.zshrc`は`~/.config/shell/env.sh`を自動で読みます。`~/.bashrc`はmydotfilesで管理しないので、非対話なら`return`する`case $-`より前に次の行を足してください。
+
+```bash
+[ -r "$HOME/.config/shell/env.sh" ] && . "$HOME/.config/shell/env.sh"
+```
+
+そのマシンだけの環境変数（`AWS_PROFILE`など）は`~/.env.local`に`export`で書きます。`env.sh`が最後に読み、mydotfilesでは管理しません。
 
 #### マシンの表示名
 
